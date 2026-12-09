@@ -25,9 +25,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   const type = getErrorType((await params).path);
   const body = type ? getErrorMessages(type) : { error: 'Not found', status: 404 };
 
-  // CDN кэширует ошибку, чтобы повторные запросы не запускали функцию
+  // CDN Vercel не кэширует 422: max-age избавляет только от повторов того же клиента
   return NextResponse.json(body, {
     status: body.status,
-    headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=31536000' },
+    headers: { 'Cache-Control': 'public, max-age=86400' },
   });
 }
