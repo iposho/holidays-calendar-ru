@@ -61,7 +61,7 @@ npm run generate-api  # Перегенерировать статические 
   - `consultant/{year}.json` — снимки производственного календаря [КонсультантПлюс](https://www.consultant.ru/law/ref/calendar/proizvodstvennye/).
 - `scripts/update-calendar.js` - обновление данных с consultant.ru
 - `scripts/calendar/` - парсер страницы consultant.ru и сборка данных года с проверками
-- `scripts/calendar/calendarApi.js` - единственная реализация расчетов API (рабочие и сокращенные дни, часы, информация о дне); ее используют генератор, `src/helpers/*` и валидация запросов в `src/proxy.ts`
+- `scripts/calendar/calendarApi.js` - единственная реализация расчетов API (рабочие и сокращенные дни, часы, информация о дне); ее используют генератор, `src/helpers/*` и обработчик ошибочных запросов `src/app/api/calendar/[...path]/route.ts`
 - `scripts/calendar/ics.js` - сериализация iCalendar по RFC 5545
 - `.github/workflows/update-calendar.yml` - запуск обновления календаря из GitHub Actions
 - `scripts/generate-static-api.js` - генератор статических API файлов
