@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **API**: удален `proxy.ts` — он запускал функцию на каждый запрос. Security headers задаются в `next.config.js`, ошибки 422 отдает обработчик, который вызывается только для ошибочных путей
+- **API**: браузеры и HTTP-клиенты кэшируют ответы сутки (`max-age=86400` вместо `max-age=0`)
+
 ## [1.16.1] - 2026-09-28
 
 ### Changed
