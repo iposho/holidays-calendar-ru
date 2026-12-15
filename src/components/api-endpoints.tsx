@@ -38,6 +38,24 @@ const endpoints = [
   },
 ];
 
+const usageNotes = [
+  {
+    title: 'Кэшируйте ответы',
+    text: 'Данные меняются редко: для даты хватит одного запроса в сутки. '
+      + 'Браузеры кэшируют ответ сами, серверным клиентам (axios, fetch в Node.js) нужен свой кэш.',
+  },
+  {
+    title: 'Берите год целиком',
+    text: 'Чтобы проверить много дат, один раз запросите /api/calendar/{year}/holidays '
+      + 'и считайте дни у себя.',
+  },
+  {
+    title: 'Есть ограничение частоты',
+    text: 'Клиенты с аномальной нагрузкой получают ответ 429 Too Many Requests. '
+      + 'Если он пришёл — включите кэширование.',
+  },
+];
+
 export function ApiEndpoints() {
   return (
     <section
@@ -120,6 +138,26 @@ export function ApiEndpoints() {
             </Card>
           ))}
         </div>
+
+        <Card
+          className={
+            'mt-8 p-6 bg-card/50 backdrop-blur-sm border-accent/20 '
+            + 'animate-in fade-in slide-in-from-bottom-4 duration-700'
+          }
+        >
+          <h3 className="text-lg font-semibold mb-4">Кэширование и лимиты</h3>
+          <ul className="space-y-3 text-sm text-muted-foreground">
+            {usageNotes.map((note) => (
+              <li key={note.title}>
+                <span className="font-medium text-foreground">
+                  {note.title}
+                  {'. '}
+                </span>
+                {note.text}
+              </li>
+            ))}
+          </ul>
+        </Card>
 
         <div
           className={
