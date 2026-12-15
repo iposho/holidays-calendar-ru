@@ -171,6 +171,31 @@ curl "https://calendar.kuzyak.in/api/calendar/2023/holidays"
 curl "https://calendar.kuzyak.in/api/calendar/2027/ics"
 ```
 
+### Кэширование и лимиты
+
+Данные меняются редко, поэтому не запрашивайте их перед каждой операцией:
+
+- **Кэшируйте ответ минимум на сутки** — для даты достаточно одного запроса в день. Браузеры делают это сами по заголовку `Cache-Control`, а серверные HTTP-клиенты (axios, `fetch` в Node.js, requests и т. п.) по умолчанию обычно нет.
+- **Для проверки многих дат берите год целиком** через `/api/calendar/{year}/holidays`. День рабочий, если его нет в `holidays` и `transferredHolidays` и это будни (пн–пт) или он есть в `workingWeekends`.
+- **Действует ограничение частоты запросов.** Клиенты, создающие аномальную нагрузку (порядка десятков запросов в минуту с одного IP), получают ответ `429 Too Many Requests`. Если вы его получили — включите кэширование; если без повторных запросов не обойтись, [откройте issue](https://github.com/iposho/holidays-calendar-ru/issues).
+
+Пример простого кэша на сутки в Node.js:
+
+```js
+const cache = new Map();
+
+async function getDay(year, month, day) {
+  const key = `${year}-${month}-${day}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) return hit.data;
+
+  const res = await fetch(`https://calendar.kuzyak.in/api/calendar/${key.replaceAll('-', '/')}`);
+  const data = await res.json();
+  cache.set(key, { at: Date.now(), data });
+  return data;
+}
+```
+
 ### Обработка ошибок
 
 API возвращает структурированные JSON ошибки для невалидных запросов:
