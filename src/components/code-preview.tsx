@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import {
+  useState, useMemo, useEffect, createElement, Fragment, type ReactNode,
+} from 'react';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import python from 'highlight.js/lib/languages/python';
@@ -25,6 +27,26 @@ const codeStyles = `
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('python', python);
 hljs.registerLanguage('bash', bash);
+
+// Превращает HTML из highlight.js в React-элементы: так не нужен dangerouslySetInnerHTML,
+// а текст кода экранируется самим React
+const toReactNodes = (nodes: NodeListOf<ChildNode>): ReactNode[] => Array.from(nodes).map((node) => {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+  if (node.nodeType !== Node.ELEMENT_NODE) return null;
+  const element = node as Element;
+  return createElement(
+    'span',
+    { className: element.getAttribute('class') ?? undefined },
+    ...toReactNodes(element.childNodes),
+  );
+});
+
+// Дети передаются аргументами, а не массивом, поэтому key не нужен
+const htmlToReact = (html: string): ReactNode => createElement(
+  Fragment,
+  null,
+  ...toReactNodes(new DOMParser().parseFromString(html, 'text/html').body.childNodes),
+);
 
 const codeExamples = [
   {
@@ -68,17 +90,17 @@ export function CodePreview() {
     setHljsLoaded(true);
   }, []);
 
-  const highlightedCode = useMemo(() => {
+  const highlightedCode = useMemo((): ReactNode => {
     if (!hljsLoaded) return codeExamples[activeTab].code;
 
     const example = codeExamples[activeTab];
     try {
       if (hljs.getLanguage(example.language)) {
         const result = hljs.highlight(example.code, { language: example.language });
-        return result.value;
+        return htmlToReact(result.value);
       }
       const result = hljs.highlightAuto(example.code);
-      return result.value;
+      return htmlToReact(result.value);
     } catch (e) {
       // Highlight.js error - fallback to plain text
       return example.code;
@@ -109,7 +131,7 @@ export function CodePreview() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: codeStyles }} />
+      <style>{codeStyles}</style>
       <section className="px-6 py-20 md:py-32 relative">
         <div
           className={
@@ -165,8 +187,9 @@ export function CodePreview() {
                     backgroundColor: 'transparent',
                     color: '#f8f8f2', // Светло-серый текст для лучшей видимости
                   }}
-                  dangerouslySetInnerHTML={{ __html: highlightedCode }}
-                />
+                >
+                  {highlightedCode}
+                </code>
               </pre>
 
               <Button
