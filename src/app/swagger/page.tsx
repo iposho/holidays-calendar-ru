@@ -9,7 +9,11 @@ export default function SwaggerPage() {
   const swaggerUrl = '/swagger.json'; // Path to static file
 
   return (
-    <div style={{ height: '100vh', margin: '0 auto', padding: '1rem' }}>
+    // Стили Swagger рассчитаны на светлый фон, поэтому страница всегда светлая независимо от темы сайта
+    <div style={{
+      minHeight: '100vh', margin: '0 auto', padding: '1rem', background: '#fff', colorScheme: 'light',
+    }}
+    >
       <SwaggerUI url={swaggerUrl} />
     </div>
   );

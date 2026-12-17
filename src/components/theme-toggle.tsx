@@ -11,8 +11,15 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const saved = document.documentElement.dataset.theme;
-    setTheme(saved === 'light' || saved === 'dark' ? saved : systemTheme());
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    // Пока пользователь не выбрал тему, кнопка следует за настройкой системы
+    const sync = () => {
+      const saved = document.documentElement.dataset.theme;
+      setTheme(saved === 'light' || saved === 'dark' ? saved : systemTheme());
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
   }, []);
 
   const toggle = () => {
