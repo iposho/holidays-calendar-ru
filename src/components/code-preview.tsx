@@ -94,7 +94,7 @@ export function CodePreview() {
 
   return (
     <section id="examples" className="mx-auto max-w-6xl scroll-mt-14 px-5 py-16 md:px-8 md:py-24">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
             Подключение за пару строк
