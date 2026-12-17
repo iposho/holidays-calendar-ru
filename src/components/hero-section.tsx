@@ -14,7 +14,7 @@ export function HeroSection({ version }: { version?: string }) {
     <section
       id="top"
       className={
-        'mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 md:px-8 '
+        'mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-20 pt-14 md:px-8 '
         + 'lg:grid-cols-2 lg:gap-16 lg:pb-28 lg:pt-24'
       }
     >
