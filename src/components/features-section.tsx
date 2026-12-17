@@ -25,7 +25,7 @@ export function FeaturesSection() {
           Всё, что нужно для проверки рабочих дней
         </h2>
 
-        <dl className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <dl className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 md:grid-cols-2">
           {features.map((feature) => (
             <div key={feature.title} className="border-t border-border pt-5">
               <dt className="text-lg font-semibold">{feature.title}</dt>
