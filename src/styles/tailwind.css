@@ -36,10 +36,41 @@
     --code-bg: oklch(0.2 0.035 260);
     --code-fg: oklch(0.93 0.01 250);
     --radius: 0.75rem;
+    color-scheme: light;
+}
+
+/* Тёмная схема: выбор пользователя (data-theme) главнее настройки системы */
+:root[data-theme="dark"] {
+    --background: oklch(0.17 0.025 260);
+    --foreground: oklch(0.95 0.008 250);
+    --card: oklch(0.21 0.028 260);
+    --card-foreground: oklch(0.95 0.008 250);
+    --popover: oklch(0.21 0.028 260);
+    --popover-foreground: oklch(0.95 0.008 250);
+    --primary: oklch(0.95 0.008 250);
+    --primary-foreground: oklch(0.17 0.025 260);
+    --secondary: oklch(0.26 0.03 260);
+    --secondary-foreground: oklch(0.95 0.008 250);
+    --muted: oklch(0.26 0.03 260);
+    --muted-foreground: oklch(0.72 0.02 255);
+    --accent: oklch(0.72 0.14 262);
+    --accent-foreground: oklch(0.17 0.025 260);
+    --border: oklch(0.31 0.03 260);
+    --input: oklch(0.31 0.03 260);
+    --ring: oklch(0.72 0.14 262);
+    --holiday: oklch(0.72 0.17 25);
+    --holiday-soft: oklch(0.3 0.07 25);
+    --short: oklch(0.8 0.14 80);
+    --short-soft: oklch(0.31 0.06 80);
+    --moved: oklch(0.74 0.12 262);
+    --moved-soft: oklch(0.3 0.06 262);
+    --code-bg: oklch(0.13 0.02 260);
+    --code-fg: oklch(0.93 0.01 250);
+    color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
         --background: oklch(0.17 0.025 260);
         --foreground: oklch(0.95 0.008 250);
         --card: oklch(0.21 0.028 260);
@@ -65,6 +96,7 @@
         --moved-soft: oklch(0.3 0.06 262);
         --code-bg: oklch(0.13 0.02 260);
         --code-fg: oklch(0.93 0.01 250);
+        color-scheme: dark;
     }
 }
 
