@@ -1,4 +1,5 @@
 import { Github } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const links = [
   { href: '#endpoints', label: 'Эндпоинты' },
@@ -40,6 +41,7 @@ export function SiteHeader() {
             <Github className="size-4" aria-hidden="true" />
             GitHub
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

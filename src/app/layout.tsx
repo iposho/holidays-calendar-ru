@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Metadata } from 'next';
 
 import { Onest, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { Metrika } from '@/components/metrika';
 
@@ -41,11 +42,18 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
+// Выставляет сохранённую тему до первой отрисовки, чтобы страница не мигала
+const THEME_INIT = 'try{var t=localStorage.getItem("theme");'
+  + 'if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}';
+
 const isProduction = process.env.NODE_ENV === 'production';
 
 function Layout({ children }: LayoutProps) {
   return (
-    <html lang="ru" className={`${onest.variable} ${jetbrainsMono.variable}`}>
+    <html lang="ru" className={`${onest.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT}</Script>
+      </head>
       <body className="font-sans antialiased">{children}</body>
       {
         isProduction
