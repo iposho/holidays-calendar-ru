@@ -1,28 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/copy-button';
-import { HeroCalendar, type DayInfo } from '@/components/hero-calendar';
-import {
-  AVAILABLE_YEARS,
-  getHolidays,
-  getShortDays,
-  getTransferredHolidays,
-  getWorkingHolidays,
-} from '@/utils/holidaysLoader';
+import { HeroResponse } from '@/components/hero-response';
+import { AVAILABLE_YEARS } from '@/utils/holidaysLoader';
 
 const CURL_EXAMPLE = 'curl https://calendar.kuzyak.in/api/calendar/2026/holidays';
-
-// Данные берутся при сборке из тех же источников, что и статический API
-function collectDays(): Record<string, DayInfo> {
-  const days: Record<string, DayInfo> = {};
-  AVAILABLE_YEARS.forEach((year) => {
-    getWorkingHolidays(year).forEach((d) => { days[d.date] = { kind: 'working', name: d.name }; });
-    getShortDays(year).forEach((d) => { days[d.date] = { kind: 'short', name: d.name }; });
-    getTransferredHolidays(year).forEach((d) => { days[d.date] = { kind: 'moved', name: d.name }; });
-    getHolidays(year).forEach((d) => { days[d.date] = { kind: 'holiday', name: d.name }; });
-  });
-  return days;
-}
 
 export function HeroSection({ version }: { version?: string }) {
   const firstYear = AVAILABLE_YEARS[0];
@@ -33,7 +15,7 @@ export function HeroSection({ version }: { version?: string }) {
       id="top"
       className={
         'mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 md:px-8 '
-        + 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-24'
+        + 'lg:grid-cols-2 lg:gap-16 lg:pb-28 lg:pt-24'
       }
     >
       <div>
@@ -77,7 +59,7 @@ export function HeroSection({ version }: { version?: string }) {
         </div>
       </div>
 
-      <HeroCalendar years={AVAILABLE_YEARS} days={collectDays()} />
+      <HeroResponse />
     </section>
   );
 }
