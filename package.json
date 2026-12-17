@@ -70,6 +70,17 @@
   "overrides": {
     "prismjs": ">=1.30.0",
     "refractor": ">=4.8.1",
-    "react-syntax-highlighter": ">=15.5.0"
+    "react-syntax-highlighter": ">=15.5.0",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "glob": {
+      ".": "^14.0.6",
+      "minimatch": "^11.0.8"
+    },
+    "test-exclude": {
+      ".": "^7.0.1",
+      "minimatch": "^11.0.8"
+    }
   }
 }
