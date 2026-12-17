@@ -7,22 +7,8 @@ import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import python from 'highlight.js/lib/languages/python';
 import bash from 'highlight.js/lib/languages/bash';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Check, Copy } from 'lucide-react';
-
-// Дополнительные стили для подсветки кода
-const codeStyles = `
-  .hljs-keyword { color: #ff79c6; font-weight: bold; }
-  .hljs-string { color: #50fa7b; }
-  .hljs-comment { color: #6272a4; font-style: italic; }
-  .hljs-number { color: #bd93f9; }
-  .hljs-function { color: #50fa7b; }
-  .hljs-built_in { color: #8be9fd; }
-  .hljs-title { color: #ffb86c; }
-  .hljs-params { color: #ffb86c; }
-  .hljs-property { color: #b1b1b1; }
-`;
+import { CopyButton } from '@/components/copy-button';
+import { cn } from '@/lib/utils';
 
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('python', python);
@@ -82,7 +68,6 @@ const codeExamples = [
 
 export function CodePreview() {
   const [activeTab, setActiveTab] = useState(0);
-  const [copied, setCopied] = useState(false);
   const [hljsLoaded, setHljsLoaded] = useState(false);
 
   useEffect(() => {
@@ -107,110 +92,53 @@ export function CodePreview() {
     }
   }, [activeTab, hljsLoaded]);
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(codeExamples[activeTab].code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      // Fallback для браузеров без поддержки clipboard API
-      const textArea = document.createElement('textarea');
-      textArea.value = codeExamples[activeTab].code;
-      document.body.appendChild(textArea);
-      textArea.select();
-      try {
-        document.execCommand('copy');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch (fallbackErr) {
-        // Fallback copy failed - silently ignore
-      }
-      document.body.removeChild(textArea);
-    }
-  };
-
   return (
-    <>
-      <style>{codeStyles}</style>
-      <section className="px-6 py-20 md:py-32 relative">
-        <div
-          className={
-            'absolute inset-0 -z-10 bg-gradient-to-b from-transparent '
-            + 'via-accent/5 to-transparent'
-          }
-        />
+    <section id="examples" className="mx-auto max-w-6xl scroll-mt-14 px-5 py-16 md:px-8 md:py-24">
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            Подключение за пару строк
+          </h2>
+          <p className="mt-4 max-w-sm text-pretty leading-relaxed text-muted-foreground">
+            Ключи и авторизация не нужны. Отправьте GET-запрос и разберите JSON.
+          </p>
+        </div>
 
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">
-              Простая интеграция
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-              Интегрируйте API в свой проект всего несколькими строками кода
-            </p>
-          </div>
-
-          <Card
-            className={
-              'p-1 bg-card border-accent/20 shadow-2xl shadow-accent/10 '
-              + 'animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200'
-            }
-          >
-            <div
-              className={
-                'flex gap-2 p-3 border-b border-border bg-gradient-to-r '
-                + 'from-transparent via-accent/5 to-transparent relative z-20'
-              }
-            >
+        <div className="overflow-hidden rounded-2xl border border-border bg-code-bg text-code-fg">
+          <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
+            <div role="tablist" aria-label="Язык примера" className="flex gap-1">
               {codeExamples.map((example, index) => (
                 <button
                   key={example.language}
                   type="button"
+                  role="tab"
+                  aria-selected={activeTab === index}
                   onClick={() => setActiveTab(index)}
-                  className={
-                    'px-4 py-2 text-sm font-medium rounded-md transition-all '
-                    + `duration-300 ${activeTab === index
-                      ? 'bg-accent text-accent-foreground shadow-lg shadow-accent/20 scale-105'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'}`
-                  }
+                  className={cn(
+                    'cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                    activeTab === index
+                      ? 'bg-white/12 text-white'
+                      : 'text-code-fg/60 hover:text-white',
+                  )}
                 >
                   {example.lang}
                 </button>
               ))}
             </div>
+            <CopyButton
+              text={codeExamples[activeTab].code}
+              label="Скопировать код"
+              className="text-code-fg/70 hover:bg-white/10 hover:text-white"
+            />
+          </div>
 
-            <div className="relative z-10">
-              <pre className="p-6 overflow-x-auto min-h-[160px] bg-[#0a0a0a] rounded-b-lg border-t border-border/50">
-                <code
-                  className={`language-${codeExamples[activeTab].language} text-sm font-mono block text-gray-100 leading-relaxed`}
-                  style={{
-                    backgroundColor: 'transparent',
-                    color: '#f8f8f2', // Светло-серый текст для лучшей видимости
-                  }}
-                >
-                  {highlightedCode}
-                </code>
-              </pre>
-
-              <Button
-                size="sm"
-                variant="ghost"
-                className={
-                  'absolute top-4 right-4 hover:bg-accent/10 hover:text-accent '
-                  + 'transition-all duration-300 hover:scale-110 z-30'
-                }
-                onClick={handleCopy}
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-accent" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-              </Button>
-            </div>
-          </Card>
+          <pre className="min-h-[200px] overflow-x-auto p-5" role="tabpanel">
+            <code className="block font-mono text-sm leading-relaxed">
+              {highlightedCode}
+            </code>
+          </pre>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

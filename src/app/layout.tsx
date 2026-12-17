@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Metadata } from 'next';
 
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Onest, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { Metrika } from '@/components/metrika';
 
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
   },
 };
 
-const inter = Inter({
+const onest = Onest({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-sans',
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+  subsets: ['latin', 'cyrillic'],
   variable: '--font-mono',
 });
 
@@ -45,7 +45,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 function Layout({ children }: LayoutProps) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="ru" className={`${onest.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased">{children}</body>
       {
         isProduction

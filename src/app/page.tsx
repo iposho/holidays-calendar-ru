@@ -1,4 +1,5 @@
 import React from 'react';
+import { SiteHeader } from '@/components/site-header';
 import { HeroSection } from '@/components/hero-section';
 import { FeaturesSection } from '@/components/features-section';
 import { CalendarSubscription } from '@/components/calendar-subscription';
@@ -12,12 +13,13 @@ export const dynamic = 'force-static';
 export default function HomePage() {
   return (
     <div className="min-h-screen">
+      <SiteHeader />
       <main>
-        <HeroSection />
+        <HeroSection version={packageJson?.version} />
         <FeaturesSection />
-        <CalendarSubscription />
-        <CodePreview />
         <ApiEndpoints />
+        <CodePreview />
+        <CalendarSubscription />
       </main>
 
       <Footer version={packageJson?.version} />

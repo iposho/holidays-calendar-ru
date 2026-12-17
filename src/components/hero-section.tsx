@@ -1,91 +1,83 @@
-import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CopyButton } from '@/components/copy-button';
+import { HeroCalendar, type DayInfo } from '@/components/hero-calendar';
+import {
+  AVAILABLE_YEARS,
+  getHolidays,
+  getShortDays,
+  getTransferredHolidays,
+  getWorkingHolidays,
+} from '@/utils/holidaysLoader';
 
-export function HeroSection() {
+const CURL_EXAMPLE = 'curl https://calendar.kuzyak.in/api/calendar/2026/holidays';
+
+// Данные берутся при сборке из тех же источников, что и статический API
+function collectDays(): Record<string, DayInfo> {
+  const days: Record<string, DayInfo> = {};
+  AVAILABLE_YEARS.forEach((year) => {
+    getWorkingHolidays(year).forEach((d) => { days[d.date] = { kind: 'working', name: d.name }; });
+    getShortDays(year).forEach((d) => { days[d.date] = { kind: 'short', name: d.name }; });
+    getTransferredHolidays(year).forEach((d) => { days[d.date] = { kind: 'moved', name: d.name }; });
+    getHolidays(year).forEach((d) => { days[d.date] = { kind: 'holiday', name: d.name }; });
+  });
+  return days;
+}
+
+export function HeroSection({ version }: { version?: string }) {
+  const firstYear = AVAILABLE_YEARS[0];
+  const lastYear = AVAILABLE_YEARS[AVAILABLE_YEARS.length - 1];
+
   return (
-    <section className="relative px-6 pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/hero-bg.png"
-          alt=""
-          fill
-          className="object-cover opacity-60"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
-      </div>
-      <div className="mx-auto max-w-5xl">
-        <div className="flex items-center gap-2 justify-center mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div
-            className={
-              'flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 '
-              + 'backdrop-blur-sm border border-accent/20 text-sm font-mono'
-            }
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-            </span>
-            API v1.15.0
-          </div>
-        </div>
-        <h1
-          className={
-            'text-3xl md:text-7xl font-bold tracking-tight text-center mb-6 '
-            + 'text-balance animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100'
-          }
-        >
-          Производственный календарь
-          {' '}
-          РФ
-          {' '}
-          <span className="gradient-text">
-            API
-          </span>
-        </h1>
+    <section
+      id="top"
+      className={
+        'mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 md:px-8 '
+        + 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-24'
+      }
+    >
+      <div>
         <p
           className={
-            'text-xl md:text-2xl text-muted-foreground text-center max-w-3xl '
-            + 'mx-auto mb-12 text-pretty animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200'
+            'mb-6 inline-flex items-center gap-2 rounded-full border border-border '
+            + 'bg-card px-3 py-1 text-sm text-muted-foreground'
           }
         >
-          Быстрое, простое и удобное REST API для получения производственных календарей России в формате JSON
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-holiday" />
+          {`Данные за ${firstYear}–${lastYear}${version ? `, версия ${version}` : ''}`}
         </p>
-        <div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center
-                     animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300"
-        >
-          <Button
-            asChild
-            className={
-              'h-10 rounded-md text-base px-8 font-medium bg-gradient-to-r '
-              + 'from-accent to-accent/80 hover:from-accent/90 hover:to-accent/70 '
-              + 'transition-all duration-300 shadow-lg shadow-accent/25 '
-              + 'hover:shadow-xl hover:shadow-accent/30 hover:scale-105'
-            }
-          >
-            <a href="#api-endpoints">Начать работу</a>
-          </Button>
-          <Button
-            variant="outline"
-            asChild
-            className={
-              'h-10 rounded-md text-base px-8 font-medium bg-transparent '
-              + 'hover:bg-secondary/50 border-accent/30 hover:border-accent/50 '
-              + 'transition-all duration-300 hover:scale-105 hover:text-accent'
-            }
-          >
-            <a
-              href="https://github.com/iposho/holidays-calendar-ru"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Открыть документацию на GitHub"
-            >
-              Документация
+
+        <h1 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          Производственный календарь России в одном запросе
+        </h1>
+
+        <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Бесплатное REST API: праздники, сокращённые дни и переносы выходных в JSON.
+          Без ключей и регистрации.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg" variant="default">
+            <a href="#endpoints">
+              Смотреть эндпоинты
+              <ArrowRight aria-hidden="true" />
             </a>
           </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#subscription">Подписаться в календаре</a>
+          </Button>
+        </div>
+
+        <div className="mt-10 flex max-w-xl items-center justify-between gap-3 rounded-xl border border-border bg-card py-2 pl-4 pr-2">
+          <code className="min-w-0 truncate font-mono text-sm">
+            <span className="select-none text-muted-foreground">$ </span>
+            {CURL_EXAMPLE}
+          </code>
+          <CopyButton text={CURL_EXAMPLE} label="Скопировать команду" />
         </div>
       </div>
+
+      <HeroCalendar years={AVAILABLE_YEARS} days={collectDays()} />
     </section>
   );
 }
