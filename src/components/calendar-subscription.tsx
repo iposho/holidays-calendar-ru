@@ -9,7 +9,7 @@ const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/r?cid=${encode
 export function CalendarSubscription() {
   return (
     <section id="subscription" className="scroll-mt-14 border-y border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
             Подпишитесь в своём календаре

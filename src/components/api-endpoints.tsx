@@ -65,7 +65,7 @@ function PathView({ path }: { path: string }) {
 export function ApiEndpoints() {
   return (
     <section id="endpoints" className="mx-auto max-w-6xl scroll-mt-14 px-5 py-16 md:px-8 md:py-24">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">Эндпоинты</h2>
           <p className="mt-4 max-w-sm text-pretty leading-relaxed text-muted-foreground">
@@ -101,7 +101,7 @@ export function ApiEndpoints() {
           {endpoints.map((endpoint) => (
             <li
               key={endpoint.path}
-              className="grid gap-1 py-4 sm:grid-cols-[3.5rem_1fr] sm:gap-4"
+              className="grid grid-cols-[minmax(0,1fr)] gap-1 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-4"
             >
               <span className="font-mono text-xs font-semibold leading-6 text-holiday">GET</span>
               <div>
