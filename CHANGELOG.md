@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **API**: MCP-сервер `/api/mcp` для AI-агентов с инструментами `check_day`, `count_working_days`, `add_working_days`, `next_days_off`; не больше 60 запросов в минуту с IP (правило Vercel Firewall), пачки JSON-RPC отклоняются
+- **Site**: раздел о MCP-сервере на главной и пункт «MCP» в шапке
 - **Site**: переключатель светлой и тёмной темы в шапке; выбор сохраняется в `localStorage`, без выбора тема следует настройке системы
 - **Site**: в первом экране показывается настоящий ответ API за сегодняшний день
 

@@ -5,6 +5,7 @@ import { FeaturesSection } from '@/components/features-section';
 import { CalendarSubscription } from '@/components/calendar-subscription';
 import { ApiEndpoints } from '@/components/api-endpoints';
 import { CodePreview } from '@/components/code-preview';
+import { McpSection } from '@/components/mcp-section';
 import { Footer } from '@/components/footer';
 import packageJson from '../../package.json';
 
@@ -19,6 +20,7 @@ export default function HomePage() {
         <FeaturesSection />
         <ApiEndpoints />
         <CodePreview />
+        <McpSection />
         <CalendarSubscription />
       </main>
 
