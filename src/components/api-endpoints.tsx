@@ -31,6 +31,12 @@ const endpoints = [
   },
 ];
 
+const docLinks = [
+  { href: '/swagger', label: 'Документация Swagger' },
+  { href: 'https://github.com/iposho/holidays-calendar-ru#readme', label: 'Документация на GitHub' },
+  { href: 'https://deepwiki.com/iposho/holidays-calendar-ru', label: 'DeepWiki' },
+];
+
 const usageNotes = [
   {
     title: 'Кэшируйте ответы',
@@ -71,15 +77,21 @@ export function ApiEndpoints() {
           <p className="mt-4 max-w-sm text-pretty leading-relaxed text-muted-foreground">
             Все методы работают через GET и возвращают JSON, кроме подписок в формате iCalendar.
           </p>
-          <a
-            href="/swagger"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
-          >
-            Документация Swagger
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            {docLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-10 rounded-xl border border-border bg-card p-5">
             <h3 className="font-semibold">Кэширование и лимиты</h3>
