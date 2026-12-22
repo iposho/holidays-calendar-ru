@@ -4,6 +4,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 const links = [
   { href: '#endpoints', label: 'Эндпоинты' },
   { href: '#examples', label: 'Примеры' },
+  { href: '#mcp', label: 'MCP' },
   { href: '#subscription', label: 'Подписка' },
   { href: '/swagger', label: 'Swagger' },
 ];

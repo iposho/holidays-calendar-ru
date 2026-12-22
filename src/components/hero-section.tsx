@@ -35,7 +35,7 @@ export function HeroSection({ version }: { version?: string }) {
 
         <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Бесплатное REST API: праздники, сокращённые дни и переносы выходных в JSON.
-          Без ключей и регистрации.
+          Без ключей и регистрации. Для ИИ-агентов есть MCP-сервер.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
